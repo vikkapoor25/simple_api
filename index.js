@@ -79,8 +79,12 @@
 
 // REPURPOSE FOR FRUITS
 
+require('dotenv').config()
+const port = process.env.PORT
+
 const app = require("./app")
-const port = 3000 // Where we will receive the data
+// const port = 3000 // Where we will receive the data 
+// Deleted port above because it's become superfluous
 
 app.listen(port, () => {
     console.log(`Simple api listening on port ${port}`)
