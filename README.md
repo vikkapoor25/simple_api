@@ -65,4 +65,65 @@ Runs everything once, when it detects a chnage it runs again
 
 This allows API to always be available.
 
-### 8. 
+### 8. `npm install express`
+
+Express allows us to:
+- Get some data
+- convert to json
+- get http request
+- respond the http request
+
+### 9. Start Using express and editing JS
+
+Start making changes to JS now
+
+port computer has access to send data in and out. some ports are public some private. tell them port to receive info.
+
+```
+const express = require("express") // 
+const app = express() // Actually creates the express application
+const port = 3000 // Where we will receive the data
+
+// When a client makes http request to '/' this is what i want you to do
+app.get('/', (req, res) => {
+    res.send('Hello World')
+}) 
+
+// Runs our API, listens on port 3000 and tells us when someone makes a get request on '/', it will send back the below
+app.listen(port, () => {
+    console.log(`Simple api listening on port ${port}`)
+})
+```
+After running dev you get `Simple api listening on port 3000`
+
+### Get `http://localhost:3000/` search in web bar
+
+books/1 -> request parameter
+books?number=1 -> request query
+
+## HTTPie to POST
+
+Paste http://localhost:3000/fruits/ into search bar on httpie and select POST next to it
+
+Select body and ensure json and text format
+
+Input new fruit:
+
+```
+{
+"genus": "Cucumis",
+"name": "Cantaloupe",
+"family": "Cucurbits",
+"order": "Rosales",
+"nutritions": {
+      "carbohydrates": 18,
+      "protein": 0,
+      "fat": 0,
+      "calories": 81,
+      "sugar": 18
+ }
+}
+```
+## HTTPie to Patch
+
+
